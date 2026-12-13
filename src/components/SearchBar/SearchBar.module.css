@@ -1,0 +1,35 @@
+.header {
+  padding: 16px 0;
+  background-color: #0a66c2;
+}
+
+.form {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.input {
+  flex-grow: 1;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+}
+
+.button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  background-color: #084d91;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #063a6d;
+}

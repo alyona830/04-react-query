@@ -1,0 +1,26 @@
+import axios from "axios";
+import type { FetchMoviesResponse } from "../types/movie";
+
+const TMDB_TOKEN: string = import.meta.env.VITE_TMDB_TOKEN ?? "";
+
+export async function fetchMovies(
+  query: string,
+  page: number,
+): Promise<FetchMoviesResponse> {
+  const response = await axios.get<FetchMoviesResponse>(
+    "https://api.themoviedb.org/3/search/movie",
+    {
+      params: {
+        query,
+        include_adult: false,
+        language: "en-US",
+        page,
+      },
+      headers: {
+        Authorization: `Bearer ${TMDB_TOKEN}`,
+      },
+    },
+  );
+
+  return response.data;
+}

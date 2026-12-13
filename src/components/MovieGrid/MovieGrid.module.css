@@ -1,0 +1,40 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 16px 0;
+  list-style: none;
+}
+
+.item {
+  cursor: pointer;
+  border-radius: 4px;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 10%);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+.noPoster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  background-color: #e0e0e0;
+  color: #616161;
+}
+
+.title {
+  padding: 8px;
+  margin: 0;
+  font-weight: bold;
+  text-align: center;
+}
