@@ -5,11 +5,13 @@ import type { UseQueryResult } from "@tanstack/react-query";
 import ReactPaginateModule from "react-paginate";
 import type { ReactPaginateProps } from "react-paginate";
 import toast, { Toaster } from "react-hot-toast";
-import SearchBar from "./components/SearchBar/SearchBar";
-import MovieGrid from "./components/MovieGrid/MovieGrid";
-import MovieModal from "./components/MovieModal/MovieModal";
-import { fetchMovies } from "./services/movieService";
-import type { FetchMoviesResponse, Movie } from "./types/movie";
+import SearchBar from "../SearchBar/SearchBar";
+import MovieGrid from "../MovieGrid/MovieGrid";
+import MovieModal from "../MovieModal/MovieModal";
+import Loader from "../Loader/Loader";
+import ErrorMessage from "../ErrorMessage/ErrorMessage";
+import { fetchMovies } from "../../services/movieService";
+import type { FetchMoviesResponse, Movie } from "../../types/movie";
 import css from "./App.module.css";
 
 type ModuleWithDefault<T> = { default: T };
@@ -69,12 +71,8 @@ export default function App() {
     <div className={css.container}>
       <SearchBar onSubmit={handleSearch} />
 
-      {isLoading && <p className={css.message}>Loading...</p>}
-      {isError && (
-        <p className={css.message}>
-          Something went wrong. Please try again later.
-        </p>
-      )}
+      {isLoading && <Loader />}
+      {isError && <ErrorMessage />}
 
       {movies.length > 0 && (
         <MovieGrid movies={movies} onSelect={handleSelectMovie} />

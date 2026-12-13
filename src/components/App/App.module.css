@@ -4,11 +4,6 @@
   padding: 0 16px 16px;
 }
 
-.message {
-  padding: 16px 0;
-  text-align: center;
-}
-
 .pagination {
   display: flex;
   justify-content: center;

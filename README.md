@@ -32,8 +32,10 @@ npm run build
 ## Структура
 
 - `src/main.tsx` — налаштування `QueryClientProvider`
-- `src/App.tsx` — хук `useQuery`, стан пошуку/сторінки/модалки, пагінація
+- `src/components/App/App.tsx` — хук `useQuery`, стан пошуку/сторінки/модалки,
+  пагінація
 - `src/services/movieService.ts` — HTTP-запит до TMDB через axios
 - `src/types/movie.ts` — спільні типи (`Movie`, `FetchMoviesResponse`)
 - `src/components/SearchBar`, `src/components/MovieGrid`,
-  `src/components/MovieModal` — компоненти з CSS-модулями
+  `src/components/MovieModal`, `src/components/Loader`,
+  `src/components/ErrorMessage` — компоненти з CSS-модулями
