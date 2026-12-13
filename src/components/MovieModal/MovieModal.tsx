@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import type { MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import type { Movie } from "../../types/movie";
 import css from "./MovieModal.module.css";
 
@@ -33,7 +34,7 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
 
   const imagePath: string | null = movie.backdrop_path ?? movie.poster_path;
 
-  return (
+  return createPortal(
     <div
       className={css.backdrop}
       onClick={handleBackdropClick}
@@ -64,6 +65,7 @@ export default function MovieModal({ movie, onClose }: MovieModalProps) {
           </p>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

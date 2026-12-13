@@ -11,7 +11,8 @@ import MovieModal from "../MovieModal/MovieModal";
 import Loader from "../Loader/Loader";
 import ErrorMessage from "../ErrorMessage/ErrorMessage";
 import { fetchMovies } from "../../services/movieService";
-import type { FetchMoviesResponse, Movie } from "../../types/movie";
+import type { FetchMoviesResponse } from "../../services/movieService";
+import type { Movie } from "../../types/movie";
 import css from "./App.module.css";
 
 type ModuleWithDefault<T> = { default: T };
